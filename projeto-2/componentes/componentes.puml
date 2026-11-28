@@ -1,0 +1,111 @@
+@startuml componentes
+
+top to bottom direction
+skinparam dpi 150
+
+skinparam Shadowing false
+skinparam linetype polyline
+skinparam nodesep 80
+skinparam ranksep 90
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.3
+skinparam RoundCorner 20
+skinparam defaultFontName Dialog
+skinparam defaultFontSize 14
+skinparam backgroundColor #EBE6D2
+skinparam componentStyle uml2
+
+skinparam package {
+    BackgroundColor #DECCA6
+    BorderColor #000000
+}
+skinparam component {
+    BackgroundColor #EBE6D2
+    BorderColor #000000
+}
+skinparam interface {
+    BackgroundColor #FFFFFF
+    BorderColor #000000
+}
+
+title Diagrama de Componentes - Plataforma de Reservas de Viagens e Hotéis
+
+package "Frontend" {
+  component InterfaceWebCliente
+  component PortalDoParceiro
+}
+
+package "Backend" {
+  component ModuloDeAutenticacao
+  component MotorDeBusca
+  component ModuloDeDisponibilidade {
+    portout pInventario
+  }
+  component ModuloDeReservas {
+    portin pApiReservas
+  }
+  component ModuloDePagamento {
+    portout pGateway
+  }
+  component GeradorDeVouchers {
+    portout pEmail
+  }
+  component ModuloDeParceiros
+  interface IAutenticacao
+  interface IBusca
+  interface IDisponibilidade
+  interface IReserva
+  interface IPagamento
+  interface IVoucher
+  interface IGestaoOfertas
+}
+
+package "Dados" {
+  component BancoDeDados
+  interface IPersistencia
+}
+
+package "Serviços Externos" {
+  component GatewayDePagamento
+  component APIInventarioParceiro
+  component ServicoDeEmail
+  interface IGatewayPagamento
+  interface IInventarioParceiro
+  interface IEnvioEmail
+}
+
+' ===== Ligações: linha contínua = fornece (pirulito); tracejada com ( = requer (soquete) =====
+' A ordem e o comprimento das setas ajustam o layout.
+IAutenticacao -- ModuloDeAutenticacao
+IBusca -- MotorDeBusca
+IDisponibilidade -- ModuloDeDisponibilidade
+IReserva -- pApiReservas
+IPagamento -- ModuloDePagamento
+IVoucher ---- GeradorDeVouchers
+IGestaoOfertas -- ModuloDeParceiros
+IPersistencia -- BancoDeDados
+IGatewayPagamento -- GatewayDePagamento
+IInventarioParceiro -- APIInventarioParceiro
+IEnvioEmail -- ServicoDeEmail
+InterfaceWebCliente ..( IBusca
+InterfaceWebCliente ..( IReserva
+InterfaceWebCliente ..( IAutenticacao
+PortalDoParceiro ..( IGestaoOfertas
+PortalDoParceiro ..( IAutenticacao
+ModuloDeAutenticacao .....( IPersistencia
+MotorDeBusca ..( IDisponibilidade
+MotorDeBusca ....( IPersistencia
+pInventario ..( IInventarioParceiro
+ModuloDeDisponibilidade ....( IPersistencia
+ModuloDeReservas ...( IAutenticacao
+ModuloDeReservas ..( IDisponibilidade
+ModuloDeReservas ..( IPagamento
+ModuloDeReservas ...( IVoucher
+ModuloDeReservas ....( IPersistencia
+pGateway ..( IGatewayPagamento
+pEmail ..( IEnvioEmail
+GeradorDeVouchers ......( IPersistencia
+ModuloDeParceiros ..( IAutenticacao
+ModuloDeParceiros ..( IPersistencia
+
+@enduml
