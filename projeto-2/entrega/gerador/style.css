@@ -20,9 +20,18 @@ li { margin: 1.5pt 0; }
 .quebra { break-before: page; }
 figure { margin: 10pt 0 14pt; text-align: center; break-inside: avoid; }
 figure img { width: 100%; height: auto; border: 1px solid #cdbf9f; }
-figure.pequena img { width: 68%; }
-figure.quebra-antes { break-before: page; }
-figure.comp img { width: 100%; height: auto; }
+@page paisagem { size: A4 landscape; margin: 14mm 16mm 16mm 16mm; }
+@page cheia { margin: 10mm 10mm 14mm 10mm; }
+.paisagem { page: paisagem; break-before: page; }
+.paisagem h3 { margin-top: 0; }
+.paisagem p { margin-bottom: 4pt; }
+figure.larga img { width: 100%; }
+figure.media img { width: 72%; }
+figure.alta img { width: auto; height: 168mm; max-width: 100%; }
+.cheia { page: cheia; break-before: page; }
+.cheia h2 { margin-bottom: 4pt; } .cheia h3 { margin: 4pt 0 2pt; }
+figure.comp { margin: 2pt 0 0; }
+figure.comp img { width: auto; height: 238mm; max-width: 100%; }
 figcaption { font-size: 9pt; color: #555; margin-top: 4pt; }
 
 /* capa */

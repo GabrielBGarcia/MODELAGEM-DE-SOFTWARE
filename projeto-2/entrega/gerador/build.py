@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Monta o Documento de Projeto (PDF) do projeto 2 a partir dos arquivos do repositório."""
-import re, subprocess, sys, html, pathlib
+import re, subprocess, sys, html, pathlib, tempfile
 
 REPO = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(sys.argv[2])
 P2 = REPO / "projeto-2"
 BUILD = pathlib.Path(__file__).parent
+TMP = pathlib.Path(tempfile.mkdtemp())  # arquivos intermediários (HTML, SVGs ajustados)
 
 def md(text):
     return subprocess.run(["pandoc", "-f", "gfm", "-t", "html"], input=text,
@@ -59,6 +60,14 @@ def img(path, cap, cls=""):
             f"<figcaption>{html.escape(cap)}</figcaption></figure>")
 
 uc_dir = P2 / "casos-de-uso"
+
+def svg(path):
+    """Cópia do SVG para o PDF: a fonte "Dialog" do Java não existe no navegador e cairia numa
+    fonte serifada; troca pela Liberation Sans (mesmas medidas da Arial)."""
+    out = TMP / path.name
+    out.write_text(path.read_text(encoding="utf-8").replace(
+        'font-family="Dialog"', 'font-family="Liberation Sans, Arial, Helvetica, sans-serif"'), encoding="utf-8")
+    return out
 body = f"""
 <section class="capa">
   <div class="inst">Universidade Federal de Goiás<br/>Modelagem de Software</div>
@@ -106,15 +115,17 @@ body = f"""
 {md(clean(uc_assoc))}
 </section>
 
-<section class="quebra">
+<section class="paisagem">
 <h3>2.3 Diagramas de casos de uso</h3>
 <p>O diagrama foi dividido em três visões, uma por área funcional da plataforma. A generalização
 Cliente → Visitante aparece na primeira visão, e a generalização Parceiro → Hotel Parceiro /
-Companhia Aérea Parceira aparece na terceira. Os casos de uso Verificar Disponibilidade e
+Companhia Aérea Parceira aparece na segunda. Os casos de uso Verificar Disponibilidade e
 Autenticar Usuário aparecem em mais de uma visão porque são incluídos por casos de áreas diferentes.</p>
-{img(uc_dir / "busca-e-cadastro.svg", "Figura 1 – Visão Busca e Cadastro")}
-{img(uc_dir / "portal-do-parceiro.svg", "Figura 2 – Visão Portal do Parceiro", "pequena")}
-{img(uc_dir / "reservas-e-pagamento.svg", "Figura 3 – Visão Reservas e Pagamento", "quebra-antes")}
+{img(svg(uc_dir / "busca-e-cadastro.svg"), "Figura 1 – Visão Busca e Cadastro", "larga")}
+{img(svg(uc_dir / "portal-do-parceiro.svg"), "Figura 2 – Visão Portal do Parceiro", "media")}
+</section>
+<section class="paisagem">
+{img(svg(uc_dir / "reservas-e-pagamento.svg"), "Figura 3 – Visão Reservas e Pagamento", "alta")}
 </section>
 
 <section class="quebra specs">
@@ -122,7 +133,7 @@ Autenticar Usuário aparecem em mais de uma visão porque são incluídos por ca
 {md(shift(strip_rules(drop_h1(specs)), 1))}
 </section>
 
-<section class="quebra">
+<section class="cheia">
 <h2>3. Componentes (projeto arquitetural)</h2>
 <h3>3.1 Diagrama de componentes</h3>
 {img(P2 / "componentes" / "componentes.png", "Figura 4 – Diagrama de componentes", "comp")}
@@ -143,7 +154,7 @@ css = (BUILD / "style.css").read_text(encoding="utf-8")
 doc = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"/>
 <title>Plataforma de Reservas de Viagens e Hotéis – Documento de Projeto</title>
 <style>{css}</style></head><body>{body}</body></html>"""
-htmlfile = BUILD / "documento.html"
+htmlfile = TMP / "documento.html"
 htmlfile.write_text(doc, encoding="utf-8")
 subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu",
                 "--no-pdf-header-footer", f"--print-to-pdf={OUT}", htmlfile.as_uri()],
