@@ -128,6 +128,8 @@ A Plataforma de Reservas de Viagens e Hotéis permite que clientes busquem passa
 | Gateway de Pagamento | UC08, UC12 |
 | Serviço de E-mail | UC10 |
 
+> **UC06 – Autenticar Usuário** não tem associação direta com ator: o Cliente e o Parceiro chegam a ele pelos `<<include>>` de UC07, UC11, UC13 e UC14.
+
 > **Fronteira do sistema:** retângulo com o nome **"Plataforma de Reservas de Viagens e Hotéis"**. Todos os casos de uso ficam dentro; todos os atores ficam fora. Atores principais à esquerda, secundários à direita.
 
 ---

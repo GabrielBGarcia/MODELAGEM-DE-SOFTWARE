@@ -6,7 +6,7 @@ Tudo o que é de casos de uso fica **nesta pasta**. Os nomes dos atores e dos ca
 
 Coloque aqui:
 - o **arquivo-fonte** da ferramenta (ex.: `casos-de-uso.puml` ou `casos-de-uso.drawio`);
-- a **imagem** exportada (`casos-de-uso.png`).
+- a **imagem** exportada (SVG). O diagrama foi dividido em três visões: `busca-e-cadastro`, `reservas-e-pagamento` e `portal-do-parceiro`.
 
 O diagrama precisa ter: fronteira do sistema com o nome, atores, associações, generalização de atores, `<<include>>` e `<<extend>>`.
 

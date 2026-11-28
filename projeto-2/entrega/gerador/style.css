@@ -1,0 +1,49 @@
+@page { size: A4; margin: 22mm 20mm 22mm 20mm;
+  @bottom-right { content: counter(page); font: 9pt "Inter", sans-serif; color: #666; } }
+@page :first { @bottom-right { content: none; } }
+html { font-family: "Inter", "DejaVu Sans", sans-serif; font-size: 10.5pt; color: #1d1d1b; line-height: 1.45; }
+body { margin: 0; }
+h1, h2, h3, h4 { font-family: "Inter Display", "Inter", sans-serif; color: #3b2f1e; break-after: avoid; }
+h2 { font-size: 18pt; margin: 0 0 10pt; padding-bottom: 4pt; border-bottom: 2px solid #b89b6a; }
+h3 { font-size: 13.5pt; margin: 16pt 0 6pt; }
+h4 { font-size: 11.5pt; margin: 14pt 0 5pt; }
+p { margin: 4pt 0 6pt; text-align: justify; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #f2ede0; padding: 0 2pt; border-radius: 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.3pt; }
+th, td { border: 1px solid #cdbf9f; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+th { background: #e9dfc8; font-weight: 600; }
+tr { break-inside: avoid; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3px solid #b89b6a; background: #f7f3ea; }
+blockquote p { margin: 2pt 0; }
+ol, ul { margin: 4pt 0 6pt; padding-left: 18pt; }
+li { margin: 1.5pt 0; }
+.quebra { break-before: page; }
+figure { margin: 10pt 0 14pt; text-align: center; break-inside: avoid; }
+figure img { width: 100%; height: auto; border: 1px solid #cdbf9f; }
+figure.pequena img { width: 68%; }
+figure.quebra-antes { break-before: page; }
+figure.comp img { width: 100%; height: auto; }
+figcaption { font-size: 9pt; color: #555; margin-top: 4pt; }
+
+/* capa */
+.capa { height: 252mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+.capa .inst { font-size: 13pt; font-weight: 600; letter-spacing: .3pt; color: #3b2f1e; }
+.capa .titulo { font-size: 28pt; line-height: 1.15; margin: 8pt 30pt; border: none; }
+.capa .sub { font-size: 11pt; text-transform: uppercase; letter-spacing: 1.5pt; color: #8a6d3b; }
+.capa .sub2 { font-size: 12pt; color: #444; }
+.capa .grupo { text-align: left; margin: 0 20mm; }
+.capa .rot { font-size: 9pt; text-transform: uppercase; letter-spacing: 1.2pt; color: #8a6d3b; margin-top: 8pt; }
+.capa .grupo p { margin: 2pt 0 4pt; font-size: 11pt; }
+.capa table.int { font-size: 10.5pt; }
+.capa .data { font-size: 11pt; color: #444; }
+
+.sumario { break-before: page; }
+.sumario ol { font-size: 11pt; line-height: 1.7; }
+h2.nonum { border-bottom: 2px solid #b89b6a; }
+
+/* especificações: cada caso de uso começa com o título junto da tabela */
+.specs h4 { margin-top: 18pt; font-size: 12pt; border-top: 1px solid #e0d6c0; padding-top: 8pt; }
+.specs table td:first-child { width: 28%; }
+.dic h4 { font-size: 11.5pt; }
+h5 { font-size: 11pt; margin: 12pt 0 4pt; color: #3b2f1e; break-after: avoid; }
+.dic h4 { font-size: 12.5pt; margin-top: 18pt; }
