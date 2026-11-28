@@ -45,11 +45,11 @@ def clean(t):
     return t
 
 INTEGRANTES = [
+    ("Carlos Antônio Rodrigues Soares", "202009548"),
     ("Gabriel Borges Garcia", "202201691"),
-    ("Carlos [Sobrenome]", "[Matrícula]"),
-    ("Heitor Costa", "[Matrícula]"),
+    ("Heitor Gonçalves Costa", "202605510"),
     ("Luis Henrique Oliveira de Jesus", "202603247"),
-    ("Rafael Barbosa", "[Matrícula]"),
+    ("Rafael Barbosa da Silva", "202302628"),
 ]
 
 capa_rows = "".join(f"<tr><td>{html.escape(n)}</td><td>{html.escape(m)}</td></tr>" for n, m in INTEGRANTES)

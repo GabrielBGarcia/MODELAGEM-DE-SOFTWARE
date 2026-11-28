@@ -9,11 +9,11 @@
 
 | Integrante | Matrícula | Responsabilidade | Pasta |
 |------------|-----------|------------------|-------|
-| Gabriel Borges Garcia | 202201691 | Requisitos, atores, casos de uso, componentes e interfaces (modelagem do sistema); revisão e montagem do PDF final | [`modelagem-do-sistema.md`](modelagem-do-sistema.md) e [`entrega/`](entrega/) |
+| Gabriel Borges Garcia | 202201691 | Coordenação do GitHub; requisitos, atores, casos de uso, componentes e interfaces (modelagem do sistema); revisão e montagem do PDF final | [`modelagem-do-sistema.md`](modelagem-do-sistema.md) e [`entrega/`](entrega/) |
 | Luis Henrique Oliveira de Jesus | 202603247 | Desenhar o **Diagrama de Casos de Uso** | [`casos-de-uso/`](casos-de-uso/) |
-| Heitor Costa | [Matrícula] | Escrever a **especificação textual** de cada caso de uso | [`casos-de-uso/`](casos-de-uso/) |
-| Rafael Barbosa | [Matrícula] | Desenhar o **Diagrama de Componentes** e escrever o **dicionário de componentes** e a **tabela de símbolos** | [`componentes/`](componentes/) |
-| Carlos [Sobrenome] | [Matrícula] | [A definir] | — |
+| Heitor Gonçalves Costa | 202605510 | Escrever a **especificação textual** de cada caso de uso | [`casos-de-uso/`](casos-de-uso/) |
+| Rafael Barbosa da Silva | 202302628 | Desenhar o **Diagrama de Componentes** | [`componentes/`](componentes/) |
+| Carlos Antônio Rodrigues Soares | 202009548 | Escrever o **dicionário de componentes** e a **tabela de símbolos** | [`componentes/`](componentes/) |
 
 > ⚠️ **Antes de começar, leiam [`modelagem-do-sistema.md`](modelagem-do-sistema.md).** Todos os nomes (atores, casos de uso, componentes, interfaces) já estão definidos lá. Não inventem nomes novos: se precisar mudar algo, falem com o Gabriel para atualizar o documento primeiro.
 
